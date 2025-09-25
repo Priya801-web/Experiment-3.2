@@ -1,0 +1,150 @@
+import React, { useState } from "react";
+
+function App() {
+  // initial book list
+  const [books, setBooks] = useState([
+    { title: "1984", author: "George Orwell" },
+    { title: "The Great Gatsby", author: "F. Scott Fitzgerald" },
+    { title: "To Kill a Mockingbird", author: "Harper Lee" },
+  ]);
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [newTitle, setNewTitle] = useState("");
+  const [newAuthor, setNewAuthor] = useState("");
+
+  // add new book
+  const addBook = () => {
+    if (newTitle.trim() && newAuthor.trim()) {
+      setBooks([...books, { title: newTitle, author: newAuthor }]);
+      setNewTitle("");
+      setNewAuthor("");
+    }
+  };
+
+  // remove book by index
+  const removeBook = (index) => {
+    setBooks(books.filter((_, i) => i !== index));
+  };
+
+  // filter by search
+  const filteredBooks = books.filter(
+    (book) =>
+      book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      book.author.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  return (
+    <div style={{ padding: "20px", fontFamily: "Arial" }}>
+      <LibraryManager
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        newTitle={newTitle}
+        setNewTitle={setNewTitle}
+        newAuthor={newAuthor}
+        setNewAuthor={setNewAuthor}
+        addBook={addBook}
+        filteredBooks={filteredBooks}
+        removeBook={removeBook}
+      />
+    </div>
+  );
+}
+
+// ----- LibraryManager component -----
+const LibraryManager = ({
+  searchTerm,
+  setSearchTerm,
+  newTitle,
+  setNewTitle,
+  newAuthor,
+  setNewAuthor,
+  addBook,
+  filteredBooks,
+  removeBook,
+}) => (
+  <div style={styles.container}>
+    <h2>Library Management</h2>
+
+    {/* search box */}
+    <input
+      type="text"
+      placeholder="Search by title or author"
+      value={searchTerm}
+      onChange={(e) => setSearchTerm(e.target.value)}
+      style={styles.inputFull}
+    />
+
+    {/* inputs to add new book */}
+    <div style={{ marginTop: "10px" }}>
+      <input
+        type="text"
+        placeholder="New book title"
+        value={newTitle}
+        onChange={(e) => setNewTitle(e.target.value)}
+        style={styles.inputHalf}
+      />
+      <input
+        type="text"
+        placeholder="New book author"
+        value={newAuthor}
+        onChange={(e) => setNewAuthor(e.target.value)}
+        style={styles.inputHalf}
+      />
+      <button onClick={addBook} style={styles.button}>
+        Add Book
+      </button>
+    </div>
+
+    {/* book list */}
+    <div style={{ marginTop: "15px" }}>
+      {filteredBooks.map((book, index) => (
+        <div key={index} style={styles.bookRow}>
+          <span>
+            <strong>{book.title}</strong> by {book.author}
+          </span>
+          <button onClick={() => removeBook(index)} style={styles.removeBtn}>
+            Remove
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+// ----- simple styling -----
+const styles = {
+  container: {
+    border: "1px solid #aaa",
+    padding: "16px",
+    marginBottom: "20px",
+    maxWidth: "500px",
+  },
+  inputFull: {
+    width: "100%",
+    padding: "6px",
+    marginBottom: "10px",
+  },
+  inputHalf: {
+    width: "150px",
+    padding: "6px",
+    marginRight: "6px",
+  },
+  button: {
+    padding: "6px 12px",
+  },
+  bookRow: {
+    border: "1px solid #ddd",
+    padding: "8px",
+    marginTop: "8px",
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  removeBtn: {
+    padding: "4px 8px",
+  },
+};
+
+export default App;
+
+
